@@ -1,5 +1,5 @@
 import unittest
-from secretcode_generator import generer_code_secret, COULEURS_VALIQUES
+from mastermind.secretcode_generator import generer_code_secret, COULEURS_VALIQUES
 
 class TestSecretGenerator(unittest.TestCase):
     

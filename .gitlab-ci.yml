@@ -4,8 +4,9 @@ stages:
 test:
   stage: test
   tags:
-    - docker   
+    - docker
   image: python:3.11
   script:
-    - pip install pytest
-    - pytest
+    - pip install pytest pytest-cov
+    # --cov-fail-under=90 fera échouer le job si le score est inférieur à 90%
+    - pytest --cov=. --cov-fail-under=90

@@ -1,5 +1,5 @@
 import unittest
-from game_status import a_gagne, a_perdu
+from mastermind.game_status import a_gagne, a_perdu
 
 class TestGameStatus(unittest.TestCase):
     

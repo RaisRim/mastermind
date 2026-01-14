@@ -1,5 +1,5 @@
 import unittest
-from validation import valider_combinaison
+from mastermind.validation import valider_combinaison
 
 class TestValidationSaisie(unittest.TestCase):
     

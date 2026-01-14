@@ -1,5 +1,5 @@
 import unittest
-from mastermind_game import evaluer_combinaison
+from mastermind.mastermind_game import evaluer_combinaison
 
 class TestMastermindEvaluation(unittest.TestCase):
     def test_evaluation_simple(self):

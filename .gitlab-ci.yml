@@ -9,4 +9,4 @@ test:
   script:
     - pip install pytest pytest-cov
     # --cov-fail-under=90 fera échouer le job si le score est inférieur à 90%
-    - pytest --cov=. --cov-fail-under=90
+    - python -m pytest --cov=mastermind --cov-fail-under=90 tests/

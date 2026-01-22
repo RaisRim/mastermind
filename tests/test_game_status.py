@@ -1,21 +1,16 @@
-import unittest
+import pytest
 from mastermind.game_status import a_gagne, a_perdu
 
-class TestGameStatus(unittest.TestCase):
+def test_victoire():
+    """Le joueur gagne s'il a 5 pions bien placés"""
+    score_gagnant = (5, 0)
+    score_non_gagnant = (4, 1)
     
-    def test_victoire(self):
-        """Le joueur gagne s'il a 5 pions bien placés"""
-        score_gagnant = (5, 0)
-        score_non_gagnant = (4, 1)
-        
-        self.assertTrue(a_gagne(score_gagnant))
-        self.assertFalse(a_gagne(score_non_gagnant))
+    assert a_gagne(score_gagnant) is True
+    assert a_gagne(score_non_gagnant) is False
 
-    def test_defaite(self):
-        """Le joueur perd s'il ne lui reste plus de tours"""
-        self.assertTrue(a_perdu(0))  # 0 tours restants = Perdu
-        self.assertFalse(a_perdu(1)) # 1 tour restant = Pas encore perdu
-        self.assertFalse(a_perdu(10))
-
-if __name__ == '__main__':
-    unittest.main()
+def test_defaite():
+    """Le joueur perd s'il ne lui reste plus de tours"""
+    assert a_perdu(0) is True   # 0 tours restants = Perdu
+    assert a_perdu(1) is False  # 1 tour restant = Pas encore perdu
+    assert a_perdu(10) is False

@@ -32,7 +32,7 @@ def resoudre_mastermind(secret, afficher_progres=False):
         score_reel = evaluer_combinaison(secret, essai)
         
         if afficher_progres:
-            print(f"👉 Coup {tours} : {essai} -> Score {score_reel}")
+            print(f" Coup {tours} : {essai} -> Score {score_reel}")
 
         # Victoire ?
         if score_reel == (5, 0):

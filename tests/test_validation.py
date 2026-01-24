@@ -1,20 +1,16 @@
-import unittest
+import pytest
 from mastermind.validation import valider_combinaison
 
-class TestValidationSaisie(unittest.TestCase):
-    
-    def test_longueur_incorrecte(self):
-        """Doit rejeter si la longueur n'est pas de 5"""
-        self.assertFalse(valider_combinaison(["Rouge", "Bleu", "Jaune", "Vert"]))
-        self.assertFalse(valider_combinaison(["Rouge"] * 6))
+def test_longueur_incorrecte():
+    """Doit rejeter si la longueur n'est pas de 5"""
+    # assert False check
+    assert valider_combinaison(["Rouge", "Bleu", "Jaune", "Vert"]) is False
+    assert valider_combinaison(["Rouge"] * 6) is False
 
-    def test_couleur_inconnue(self):
-        """Doit rejeter si une couleur n'existe pas"""
-        self.assertFalse(valider_combinaison(["Rouge", "Bleu", "Jaune", "Vert", "lol"]))
+def test_couleur_inconnue():
+    """Doit rejeter si une couleur n'existe pas"""
+    assert valider_combinaison(["Rouge", "Bleu", "Jaune", "Vert", "lol"]) is False
 
-    def test_combinaison_valide(self):
-        """Doit accepter une combinaison parfaite de 5 couleurs"""
-        self.assertTrue(valider_combinaison(["Rouge", "Jaune", "Bleu", "Vert", "Orange"]))
-
-if __name__ == '__main__':
-    unittest.main()
+def test_combinaison_valide():
+    """Doit accepter une combinaison parfaite de 5 couleurs"""
+    assert valider_combinaison(["Rouge", "Jaune", "Bleu", "Vert", "Orange"]) is True

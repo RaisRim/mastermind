@@ -2,15 +2,15 @@
 Tests pour le module interface (fonctions d'IO du jeu).
 """
 
-import pytest
 import io
+
 from mastermind.interface import (
-    demander_combinaison,
-    afficher_resultat,
-    afficher_message_victoire,
-    afficher_message_defaite,
-    afficher_tours_restants,
     afficher_erreur_combinaison,
+    afficher_message_defaite,
+    afficher_message_victoire,
+    afficher_resultat,
+    afficher_tours_restants,
+    demander_combinaison,
 )
 
 

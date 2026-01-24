@@ -2,8 +2,8 @@
 Tests pour le module __main__ (point d'entree principal du jeu).
 """
 
-import pytest
 import io
+
 from mastermind.__main__ import choisir_mode
 
 

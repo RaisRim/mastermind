@@ -1,11 +1,11 @@
+"""Validation des combinaisons."""
+
+
 COULEURS_VALIQUES = ["Rouge", "Bleu", "Jaune", "Vert", "Orange", "Violet", "Blanc", "Rose"]
 
-def valider_combinaison(essai):
+def valider_combinaison(essai: list[str]) -> bool:
+    """Retourne True si la combinaison est valide."""
     if len(essai) != 5:
         return False
 
-    for couleur in essai:
-        if couleur not in COULEURS_VALIQUES:
-            return False
-
-    return True
+    return all(couleur in COULEURS_VALIQUES for couleur in essai)

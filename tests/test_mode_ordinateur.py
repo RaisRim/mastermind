@@ -2,9 +2,9 @@
 Tests pour le module mode_ordinateur.
 """
 
-import pytest
 import io
-from mastermind.mode_ordinateur import jouer_contre_ordinateur, NB_TOURS_MAX
+
+from mastermind.mode_ordinateur import NB_TOURS_MAX, jouer_contre_ordinateur
 
 
 def test_victoire_premiere_tentative():

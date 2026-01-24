@@ -1,6 +1,7 @@
 import io
-import pytest
-from mastermind.mode_deux_joueurs import jouer_deux_joueurs, NB_TOURS_MAX
+
+from mastermind.mode_deux_joueurs import NB_TOURS_MAX, jouer_deux_joueurs
+
 
 def test_victoire_joueur2():
     inputs = [

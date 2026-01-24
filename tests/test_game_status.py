@@ -1,5 +1,5 @@
-import pytest
 from mastermind.game_status import a_gagne, a_perdu
+
 
 def test_victoire():
     """Le joueur gagne s'il a 5 pions bien placés"""

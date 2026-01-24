@@ -1,5 +1,5 @@
-import pytest
-from mastermind.secretcode_generator import generer_code_secret, COULEURS_VALIQUES
+from mastermind.secretcode_generator import COULEURS_VALIQUES, generer_code_secret
+
 
 def test_longueur_secret():
     """Le code secret généré doit avoir exactement 5 couleurs"""

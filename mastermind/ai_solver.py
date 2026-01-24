@@ -1,13 +1,18 @@
+"""Solver IA pour resoudre le Mastermind."""
+
 import itertools
+
 from mastermind.mastermind_game import evaluer_combinaison
 from mastermind.validation import COULEURS_VALIQUES
 
-def generer_univers_complet():
+
+def generer_univers_complet() -> list[list[str]]:
+    """Genere toutes les combinaisons possibles."""
     # Génère toutes les combinaisons possibles de codes
     return [list(c) for c in itertools.product(COULEURS_VALIQUES, repeat=5)]
 
-def resoudre_mastermind(secret, afficher_progres=False):
-    
+def resoudre_mastermind(secret: list[str], afficher_progres: bool = False) -> tuple[bool, int, list[list[str]]]:
+    """Resout le Mastermind avec une strategie optimale."""
     # 1. On initialise l'univers des possibles
     possibles = generer_univers_complet()
     
@@ -36,7 +41,8 @@ def resoudre_mastermind(secret, afficher_progres=False):
 
         # Victoire ?
         if score_reel == (5, 0):
-            if afficher_progres: print(" IA : J'ai trouvé !")
+            if afficher_progres:
+                print(" IA : J'ai trouvé !")
             return True, tours, historique
 
       

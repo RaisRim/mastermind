@@ -1,24 +1,28 @@
-import sys
+"""Mode de jeu a deux joueurs."""
+
 import os
-from mastermind.secretcode_generator import COULEURS_VALIQUES
-from mastermind.validation import valider_combinaison
-from mastermind.mastermind_game import evaluer_combinaison
+import sys
+from typing import Any
+
 from mastermind.game_status import a_gagne, a_perdu
 from mastermind.interface import (
-    demander_combinaison,
+    afficher_erreur_combinaison,
+    afficher_message_defaite,
+    afficher_message_victoire,
     afficher_resultat,
     afficher_tours_restants,
-    afficher_erreur_combinaison,
-    afficher_message_victoire,
-    afficher_message_defaite
+    demander_combinaison,
 )
+from mastermind.mastermind_game import evaluer_combinaison
+from mastermind.secretcode_generator import COULEURS_VALIQUES
+from mastermind.validation import valider_combinaison
 
 NB_TOURS_MAX = 10
 
-def _nettoyer_ecran():
+def _nettoyer_ecran() -> None:
     os.system('cls' if os.name == 'nt' else 'clear')
 
-def _saisie_secrete_joueur1(output_file, input_file):
+def _saisie_secrete_joueur1(output_file: Any, input_file: Any) -> list[str]:
     """Gère la configuration du code secret par le Joueur 1 (Saisie visible mais compatible tests)."""
     while True:
         _nettoyer_ecran()
@@ -53,7 +57,8 @@ def _saisie_secrete_joueur1(output_file, input_file):
             # On lit juste une ligne pour simuler la pause, si nécessaire
             # input_file.readline() 
 
-def jouer_deux_joueurs(input_file=sys.stdin, output_file=sys.stdout):
+def jouer_deux_joueurs(input_file: Any = sys.stdin, output_file: Any = sys.stdout) -> bool:
+    """Lance une partie en mode deux joueurs."""
     secret = _saisie_secrete_joueur1(output_file, input_file)
     
     _nettoyer_ecran()

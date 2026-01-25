@@ -1,9 +1,13 @@
+"""Logique de base du jeu Mastermind."""
+
 from collections import Counter
 
-def evaluer_combinaison(secret, essai):
+
+def evaluer_combinaison(secret: list[str], essai: list[str]) -> tuple[int, int]:
+    """Retourne le score d'une combinaison (bien_places, mal_places)."""
     # 1. Compter les bien placés
     bien_places = 0
-    for s, e in zip(secret, essai):
+    for s, e in zip(secret, essai, strict=True):
         if s == e:
             bien_places += 1
 

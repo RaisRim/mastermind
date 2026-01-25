@@ -1,5 +1,5 @@
-import pytest
 from mastermind.mastermind_game import evaluer_combinaison
+
 
 def test_evaluation_simple():
     # Scénario de test simple: une couleur correcte à la bonne position et une couleur incorrecte.

@@ -1,23 +1,26 @@
+"""Mode de jeu contre l'ordinateur."""
+
 import sys
-from mastermind.secretcode_generator import generer_code_secret
-from mastermind.validation import valider_combinaison
-from mastermind.mastermind_game import evaluer_combinaison
+from typing import Any
+
 from mastermind.game_status import a_gagne, a_perdu
 from mastermind.interface import (
-    demander_combinaison,
-    afficher_resultat,
-    afficher_message_victoire,
-    afficher_message_defaite,
-    afficher_tours_restants,
     afficher_erreur_combinaison,
+    afficher_message_defaite,
+    afficher_message_victoire,
+    afficher_resultat,
+    afficher_tours_restants,
+    demander_combinaison,
 )
-
+from mastermind.mastermind_game import evaluer_combinaison
+from mastermind.secretcode_generator import generer_code_secret
+from mastermind.validation import valider_combinaison
 
 NB_TOURS_MAX = 10
 
 
-def jouer_contre_ordinateur(secret=None, input_file=sys.stdin, output_file=sys.stdout):
-
+def jouer_contre_ordinateur(secret: list[str] | None = None, input_file: Any = sys.stdin, output_file: Any = sys.stdout) -> bool:
+    """Lance une partie contre l'ordinateur."""
     print("=== Mastermind : mode 1 joueur (contre l'ordinateur) ===", file=output_file)
     
     if secret is None:

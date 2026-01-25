@@ -1,5 +1,5 @@
-import pytest
 from mastermind.validation import valider_combinaison
+
 
 def test_longueur_incorrecte():
     """Doit rejeter si la longueur n'est pas de 5"""

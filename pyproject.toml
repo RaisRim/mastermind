@@ -1,0 +1,17 @@
+[build-system]
+# General declaration of the build system.
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Project metadata.
+name = "mastermind"
+version = "0.0.1"
+# Our project does not have any dependencies (yet?).
+dependencies = []
+
+[tool.setuptools.packages]
+# Required to fix module search and avoid confusing the
+# algorithm with the folder of the virtual env.
+find = {}
+

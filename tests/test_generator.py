@@ -1,4 +1,5 @@
-from mastermind.secretcode_generator import COULEURS_VALIQUES, generer_code_secret
+from mastermind.config import COULEURS_VALIQUES
+from mastermind.secretcode_generator import generer_code_secret
 
 
 def test_longueur_secret():

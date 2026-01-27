@@ -21,8 +21,15 @@ def test_choisir_mode_deux_joueurs():
     assert resultat == "2"
 
 
+def test_choisir_mode_multi_tours():
+    input_file = io.StringIO("3\n")
+    output_file = io.StringIO()
+    resultat = choisir_mode(input_file=input_file, output_file=output_file)
+    assert resultat == "3"
+
+
 def test_choisir_mode_invalide_puis_valide():
-    input_file = io.StringIO("3\nabc\nxyz\n1\n")
+    input_file = io.StringIO("4\nabc\nxyz\n1\n")
     output_file = io.StringIO()
     resultat = choisir_mode(input_file=input_file, output_file=output_file)
     assert resultat == "1"

@@ -14,3 +14,7 @@ def test_couleur_inconnue():
 def test_combinaison_valide():
     """Doit accepter une combinaison parfaite de 5 couleurs"""
     assert valider_combinaison(["Rouge", "Jaune", "Bleu", "Vert", "Orange"]) is True
+
+def test_combinaison_minuscules():
+    """Doit accepter une combinaison avec couleurs en minuscules"""
+    assert valider_combinaison(["rouge", "bleu", "jaune", "vert", "orange"]) is True

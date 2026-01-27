@@ -3,6 +3,7 @@
 import sys
 from typing import Any
 
+from mastermind.config import NB_TOURS_MAX
 from mastermind.game_status import a_gagne, a_perdu
 from mastermind.interface import (
     afficher_erreur_combinaison,
@@ -14,7 +15,6 @@ from mastermind.interface import (
 )
 from mastermind.mastermind_game import evaluer_combinaison
 from mastermind.mode_deux_joueurs import (
-    NB_TOURS_MAX,
     _nettoyer_ecran,
     _saisie_secrete_joueur1,
 )

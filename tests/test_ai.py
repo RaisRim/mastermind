@@ -1,5 +1,5 @@
 from mastermind.ai_solver import resoudre_mastermind
-from mastermind.validation import COULEURS_VALIQUES
+from mastermind.config import COULEURS_VALIQUES
 
 
 def test_resolution_standard():

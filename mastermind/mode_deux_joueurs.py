@@ -4,6 +4,7 @@ import os
 import sys
 from typing import Any
 
+from mastermind.config import COULEURS_VALIQUES, NB_TOURS_MAX
 from mastermind.game_status import a_gagne, a_perdu
 from mastermind.interface import (
     afficher_erreur_combinaison,
@@ -14,10 +15,7 @@ from mastermind.interface import (
     demander_combinaison,
 )
 from mastermind.mastermind_game import evaluer_combinaison
-from mastermind.secretcode_generator import COULEURS_VALIQUES
 from mastermind.validation import valider_combinaison
-
-NB_TOURS_MAX = 10
 
 
 def _nettoyer_ecran() -> None:

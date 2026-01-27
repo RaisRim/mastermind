@@ -2,14 +2,14 @@
 
 import itertools
 
+from mastermind.config import COULEURS_VALIQUES, NB_TOURS_MAX, TAILLE_COMBINAISON
 from mastermind.mastermind_game import evaluer_combinaison
-from mastermind.validation import COULEURS_VALIQUES
 
 
 def generer_univers_complet() -> list[list[str]]:
     """Genere toutes les combinaisons possibles."""
     # Génère toutes les combinaisons possibles de codes
-    return [list(c) for c in itertools.product(COULEURS_VALIQUES, repeat=5)]
+    return [list(c) for c in itertools.product(COULEURS_VALIQUES, repeat=TAILLE_COMBINAISON)]
 
 def resoudre_mastermind(secret: list[str], afficher_progres: bool = False) -> tuple[bool, int, list[list[str]]]:
     """Resout le Mastermind avec une strategie optimale."""
@@ -21,7 +21,7 @@ def resoudre_mastermind(secret: list[str], afficher_progres: bool = False) -> tu
     essai = [c1, c1, c2, c2, c3]
     
     tours = 0
-    max_tours = 10
+    max_tours = NB_TOURS_MAX
     historique = []
 
     if afficher_progres:
@@ -40,7 +40,7 @@ def resoudre_mastermind(secret: list[str], afficher_progres: bool = False) -> tu
             print(f" Coup {tours} : {essai} -> Score {score_reel}")
 
         # Victoire ?
-        if score_reel == (5, 0):
+        if score_reel == (TAILLE_COMBINAISON, 0):
             if afficher_progres:
                 print(" IA : J'ai trouvé !")
             return True, tours, historique

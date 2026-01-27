@@ -3,10 +3,10 @@
 import sys
 from typing import Any
 
-from mastermind.secretcode_generator import COULEURS_VALIQUES
+from mastermind.config import COULEURS_VALIQUES, TAILLE_COMBINAISON
 
 
-def demander_combinaison(prompt: str = "Saisis une combinaison de 5 couleurs séparées par des espaces.", input_file: Any = sys.stdin, output_file: Any = sys.stdout) -> list[str]:
+def demander_combinaison(prompt: str = f"Saisis une combinaison de {TAILLE_COMBINAISON} couleurs séparées par des espaces.", input_file: Any = sys.stdin, output_file: Any = sys.stdout) -> list[str]:
     """Demande une combinaison au joueur."""
     print(prompt, file=output_file)
     print("Couleurs possibles :", ", ".join(COULEURS_VALIQUES), file=output_file)
@@ -40,5 +40,5 @@ def afficher_tours_restants(tours_restants: int, output_file: Any = sys.stdout) 
 
 def afficher_erreur_combinaison(output_file: Any = sys.stdout) -> None:
     """Affiche un message d'erreur pour combinaison invalide."""
-    print("Combinaison invalide ! Il faut 5 couleurs parmi :", ", ".join(COULEURS_VALIQUES), file=output_file)
+    print(f"Combinaison invalide ! Il faut {TAILLE_COMBINAISON} couleurs parmi :", ", ".join(COULEURS_VALIQUES), file=output_file)
 

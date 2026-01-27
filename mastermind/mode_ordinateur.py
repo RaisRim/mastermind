@@ -3,6 +3,7 @@
 import sys
 from typing import Any
 
+from mastermind.config import NB_TOURS_MAX
 from mastermind.game_status import a_gagne, a_perdu
 from mastermind.interface import (
     afficher_erreur_combinaison,
@@ -18,8 +19,6 @@ from mastermind.mastermind_game import evaluer_combinaison
 from mastermind.scores import afficher_hall_of_fame, ajouter_score
 from mastermind.secretcode_generator import generer_code_secret
 from mastermind.validation import valider_combinaison
-
-NB_TOURS_MAX = 10
 
 
 def jouer_contre_ordinateur(secret: list[str] | None = None, input_file: Any = sys.stdin, output_file: Any = sys.stdout) -> bool:

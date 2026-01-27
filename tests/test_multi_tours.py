@@ -112,7 +112,7 @@ def test_jouer_un_tour_victoire():
 
 def test_jouer_un_tour_defaite():
     """Test d'un tour complet avec défaite du devineur."""
-    from mastermind.mode_deux_joueurs import NB_TOURS_MAX
+    from mastermind.config import NB_TOURS_MAX
     
     inputs = ["Rouge Bleu Jaune Vert Orange", "o", ""]
     # Ajouter des essais incorrects jusqu'à épuisement

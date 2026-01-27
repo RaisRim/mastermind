@@ -13,7 +13,7 @@ def demander_combinaison(prompt: str = f"Saisis une combinaison de {TAILLE_COMBI
     print("> ", end="", file=output_file)
     saisie = input_file.readline().strip()
     # On découpe la chaîne sur les espaces et on enlève les blancs superflus
-    essai = [c.strip() for c in saisie.split() if c.strip() != ""]
+    essai = [c.strip().capitalize() for c in saisie.split() if c.strip() != ""]
     return essai
 
 

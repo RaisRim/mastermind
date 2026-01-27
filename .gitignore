@@ -45,4 +45,5 @@ htmlcov/
 .cache/
 
 # Mypy
-.mypy_cache/
+.mypy_cache/hall_of_fame.json
+hall_of_fame.json

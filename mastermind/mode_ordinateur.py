@@ -13,6 +13,9 @@ from mastermind.interface import (
     demander_combinaison,
 )
 from mastermind.mastermind_game import evaluer_combinaison
+
+# Import the score functions
+from mastermind.scores import afficher_hall_of_fame, ajouter_score
 from mastermind.secretcode_generator import generer_code_secret
 from mastermind.validation import valider_combinaison
 
@@ -27,7 +30,6 @@ def jouer_contre_ordinateur(secret: list[str] | None = None, input_file: Any = s
         secret = generer_code_secret()
     tours_restants = NB_TOURS_MAX
 
-    
     while True:
         afficher_tours_restants(tours_restants, output_file)
 
@@ -44,6 +46,24 @@ def jouer_contre_ordinateur(secret: list[str] | None = None, input_file: Any = s
 
         if a_gagne(score):
             afficher_message_victoire(output_file)
+            
+            # HALL OF FAME LOGIC
+            essais_utilises = NB_TOURS_MAX - tours_restants + 1
+            
+            print(f"Won in {essais_utilises} tries.", file=output_file)
+            print("Enter your name for the Hall of Fame: ", end="", file=output_file)
+            output_file.flush()
+            
+            # 2. Get player name
+            if input_file is sys.stdin:
+                nom = input().strip()
+            else:
+                nom = input_file.readline().strip()
+            
+            if nom:
+                ajouter_score(nom, essais_utilises)
+                afficher_hall_of_fame(output_file)
+            
             return True
 
         tours_restants -= 1
@@ -51,4 +71,3 @@ def jouer_contre_ordinateur(secret: list[str] | None = None, input_file: Any = s
         if a_perdu(tours_restants):
             afficher_message_defaite(secret, output_file)
             return False
-

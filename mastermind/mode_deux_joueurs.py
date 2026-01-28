@@ -44,7 +44,7 @@ def _saisie_secrete_joueur1(taille: int, output_file: Any, input_file: Any) -> l
         print("> ", end="", file=output_file)
         saisie = input_file.readline().strip()
 
-        essai_secret = [c.strip() for c in saisie.split() if c.strip() != ""]
+        essai_secret = [c.strip().capitalize() for c in saisie.split() if c.strip() != ""]
 
         
         if valider_combinaison(essai_secret, taille):

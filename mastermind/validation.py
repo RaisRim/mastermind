@@ -14,4 +14,6 @@ def valider_combinaison(essai: list[str], taille: int = TAILLE_COMBINAISON) -> b
     if len(essai) != taille:
         return False
 
-    return all(couleur in COULEURS_VALIQUES for couleur in essai)
+    couleurs_normalisees = [_normaliser_couleur(c) for c in COULEURS_VALIQUES]
+    essai_normalise = [_normaliser_couleur(c) for c in essai]
+    return all(couleur in couleurs_normalisees for couleur in essai_normalise)

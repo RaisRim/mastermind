@@ -14,5 +14,15 @@ def test_couleurs_valides():
     secret = generer_code_secret()
     
     for couleur in secret:
-        # assertIn(a, b) devient 'assert a in b'
         assert couleur in COULEURS_VALIQUES
+
+def test_taille_personnalisee_secret():
+    """Le code secret doit pouvoir être généré avec une taille personnalisée."""
+    
+    # Cas 1 : Taille de 4
+    secret_court = generer_code_secret(taille=4)
+    assert len(secret_court) == 4
+    
+    # Cas 2 : Taille de 6
+    secret_long = generer_code_secret(taille=6)
+    assert len(secret_long) == 6

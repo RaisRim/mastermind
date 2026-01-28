@@ -51,6 +51,7 @@ def test_persistence(mock_scores_file):
     assert len(data) == 1
     assert data[0]["nom"] == "Alice"
     assert data[0]["essais"] == 3
+    assert data[0]["taille"] == 5 
 
 def test_charger_scores_invalid_json(mock_scores_file):
     mock_scores_file.write_text("invalid json content")
@@ -92,3 +93,15 @@ def test_afficher_hall_of_fame_with_scores(mock_scores_file):
     assert "Rank" in output_str
     assert "Name" in output_str
     assert "Tries" in output_str
+    assert "Size" in output_str
+
+def test_ajouter_score_custom_taille(mock_scores_file):
+    """Vérifie que la taille personnalisée est bien enregistrée."""
+    # On ajoute un score sur une partie de 8 couleurs
+    ajouter_score("ProPlayer", 4, taille=8)
+    
+    scores = charger_scores()
+    assert len(scores) == 1
+    assert scores[0]["nom"] == "ProPlayer"
+    assert scores[0]["essais"] == 4
+    assert scores[0]["taille"] == 8

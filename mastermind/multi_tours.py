@@ -3,7 +3,7 @@
 import sys
 from typing import Any
 
-from mastermind.config import NB_TOURS_MAX
+from mastermind.config import NB_TOURS_MAX, TAILLE_COMBINAISON
 from mastermind.game_status import a_gagne, a_perdu
 from mastermind.interface import (
     afficher_erreur_combinaison,
@@ -52,6 +52,8 @@ def _jouer_un_tour(
     joueur_qui_devine: int,
     input_file: Any,
     output_file: Any,
+    taille: int = TAILLE_COMBINAISON,
+    max_tours: int = NB_TOURS_MAX
 ) -> bool:
     """Joue un tour complet."""
     _nettoyer_ecran()
@@ -60,7 +62,8 @@ def _jouer_un_tour(
     print(f"{'=' * 60}\n", file=output_file)
     
     print(f"Joueur {joueur_qui_choisit} : Definissez votre combinaison secrete.", file=output_file)
-    secret = _saisie_secrete_joueur1(output_file, input_file)
+    
+    secret = _saisie_secrete_joueur1(taille, output_file, input_file)
     
     _nettoyer_ecran()
     print("\n" * 2, file=output_file)
@@ -77,20 +80,22 @@ def _jouer_un_tour(
     
     _nettoyer_ecran()
     print(f"=== SESSION DE JEU : JOUEUR {joueur_qui_devine} ===", file=output_file)
-    tours_restants = NB_TOURS_MAX
+    
+    tours_restants = max_tours
     
     while True:
         afficher_tours_restants(tours_restants, output_file)
-        essai = demander_combinaison("Votre proposition :", input_file, output_file)
         
-        if not valider_combinaison(essai):
-            afficher_erreur_combinaison(output_file)
+        essai = demander_combinaison(taille, input_file, output_file)
+        
+        if not valider_combinaison(essai, taille):
+            afficher_erreur_combinaison(taille, output_file)
             continue
         
         score = evaluer_combinaison(secret, essai)
         afficher_resultat(score[0], score[1], output_file)
         
-        if a_gagne(score):
+        if a_gagne(score, taille):
             afficher_message_victoire(output_file)
             return True
         
@@ -114,7 +119,11 @@ def _demander_configuration_partie(
     
     while True:
         print("> ", end="", file=output_file)
-        output_file.flush()
+        try:
+            output_file.flush()
+        except AttributeError:
+            pass
+            
         choix = input_file.readline().strip()
         
         if choix == "1":
@@ -122,7 +131,10 @@ def _demander_configuration_partie(
                 print("Combien de tours voulez-vous jouer ?", file=output_file)
                 print("(Le nombre sera arrondi au pair superieur pour equilibrer les roles)", file=output_file)
                 print("> ", end="", file=output_file)
-                output_file.flush()
+                try:
+                    output_file.flush()
+                except AttributeError:
+                    pass
                 try:
                     nb_tours = int(input_file.readline().strip())
                     if nb_tours > 0:
@@ -141,7 +153,10 @@ def _demander_configuration_partie(
             while True:
                 print("Combien de victoires sont necessaires pour gagner ?", file=output_file)
                 print("> ", end="", file=output_file)
-                output_file.flush()
+                try:
+                    output_file.flush()
+                except AttributeError:
+                    pass
                 try:
                     nb_victoires = int(input_file.readline().strip())
                     if nb_victoires > 0:
@@ -152,13 +167,14 @@ def _demander_configuration_partie(
         else:
             print("Choix invalide. Tapez 1 ou 2.", file=output_file)
 
-
 def jouer_multi_tours(
     input_file: Any = sys.stdin,
     output_file: Any = sys.stdout,
+    taille: int = TAILLE_COMBINAISON,
+    max_tours: int = NB_TOURS_MAX
 ) -> None:
     """Lance une partie multi-tours."""
-    print("=== Mastermind : Mode Multi-Tours ===", file=output_file)
+    print(f"=== Mastermind : Mode Multi-Tours ({taille} couleurs, {max_tours} tentatives par manche) ===", file=output_file)
     print("Les joueurs alterneront les roles a chaque tour.", file=output_file)
     
     mode_fin, valeur = _demander_configuration_partie(input_file, output_file)
@@ -180,6 +196,8 @@ def jouer_multi_tours(
             joueur_qui_devine,
             input_file,
             output_file,
+            taille,
+            max_tours
         )
         
         if victoire_devineur:
@@ -198,11 +216,14 @@ def jouer_multi_tours(
         joueur_qui_choisit, joueur_qui_devine = joueur_qui_devine, joueur_qui_choisit
         
         print("\nAppuyez sur ENTREE pour passer au tour suivant...", file=output_file)
-        output_file.flush()
+        try:
+            output_file.flush()
+        except AttributeError:
+            pass
+            
         if input_file is sys.stdin:
             input()
         else:
             input_file.readline()
     
     _afficher_fin_partie(score_joueur1, score_joueur2, output_file)
-

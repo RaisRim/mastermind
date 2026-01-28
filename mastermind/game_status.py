@@ -2,14 +2,13 @@
 
 from mastermind.config import TAILLE_COMBINAISON
 
-
-def a_gagne(score: tuple[int, int]) -> bool:
-    """Retourne True si le joueur a gagne."""
+# Ajout de l'argument 'taille' avec valeur par défaut
+def a_gagne(score: tuple[int, int], taille: int = TAILLE_COMBINAISON) -> bool:
+    """Retourne True si le joueur a gagne (tous les pions bien placés)."""
     bien_places = score[0]
-    # Si les 5 sont bien placés, EZ WIN
-    return bien_places == TAILLE_COMBINAISON
+    # Comparaison avec la taille dynamique
+    return bien_places == taille
 
 def a_perdu(tours_restants: int) -> bool:
     """Retourne True si le joueur a perdu."""
-    # Si plus de tours restants, Skill issue
     return tours_restants <= 0

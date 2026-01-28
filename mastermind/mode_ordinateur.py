@@ -3,7 +3,7 @@
 import sys
 from typing import Any
 
-from mastermind.config import NB_TOURS_MAX
+from mastermind.config import NB_TOURS_MAX, TAILLE_COMBINAISON
 from mastermind.game_status import a_gagne, a_perdu
 from mastermind.interface import (
     afficher_erreur_combinaison,
@@ -14,28 +14,35 @@ from mastermind.interface import (
     demander_combinaison,
 )
 from mastermind.mastermind_game import evaluer_combinaison
-
-# Import the score functions
 from mastermind.scores import afficher_hall_of_fame, ajouter_score
 from mastermind.secretcode_generator import generer_code_secret
 from mastermind.validation import valider_combinaison
 
 
-def jouer_contre_ordinateur(secret: list[str] | None = None, input_file: Any = sys.stdin, output_file: Any = sys.stdout) -> bool:
-    """Lance une partie contre l'ordinateur."""
-    print("=== Mastermind : mode 1 joueur (contre l'ordinateur) ===", file=output_file)
+def jouer_contre_ordinateur(
+    secret: list[str] | None = None, 
+    taille: int = TAILLE_COMBINAISON, 
+    max_tours: int = NB_TOURS_MAX, 
+    input_file: Any = sys.stdin, 
+    output_file: Any = sys.stdout
+) -> bool:
+    """Lance une partie contre l'ordinateur avec configuration dynamique."""
+    
+    print(f"=== Mastermind : mode 1 joueur ({taille} couleurs, {max_tours} tours) ===", file=output_file)
     
     if secret is None:
-        secret = generer_code_secret()
-    tours_restants = NB_TOURS_MAX
+        secret = generer_code_secret(taille)
+    
+    # Initialiser les tours avec la valeur choisie
+    tours_restants = max_tours
 
     while True:
         afficher_tours_restants(tours_restants, output_file)
 
-        essai = demander_combinaison(input_file=input_file, output_file=output_file)
+        essai = demander_combinaison(taille, input_file=input_file, output_file=output_file)
 
-        if not valider_combinaison(essai):
-            afficher_erreur_combinaison(output_file)
+        if not valider_combinaison(essai, taille):
+            afficher_erreur_combinaison(taille, output_file)
             continue
 
         score = evaluer_combinaison(secret, essai)
@@ -43,15 +50,18 @@ def jouer_contre_ordinateur(secret: list[str] | None = None, input_file: Any = s
 
         afficher_resultat(bien_places, mal_places, output_file)
 
-        if a_gagne(score):
+        if a_gagne(score, taille):
             afficher_message_victoire(output_file)
             
             # HALL OF FAME LOGIC
-            essais_utilises = NB_TOURS_MAX - tours_restants + 1
+            essais_utilises = max_tours - tours_restants + 1
             
             print(f"Won in {essais_utilises} tries.", file=output_file)
             print("Enter your name for the Hall of Fame: ", end="", file=output_file)
-            output_file.flush()
+            try:
+                output_file.flush()
+            except AttributeError:
+                pass
             
             # 2. Get player name
             if input_file is sys.stdin:

@@ -1,11 +1,19 @@
 """Validation des combinaisons."""
 
+from mastermind.config import COULEURS_VALIQUES, TAILLE_COMBINAISON
 
-COULEURS_VALIQUES = ["Rouge", "Bleu", "Jaune", "Vert", "Orange", "Violet", "Blanc", "Rose"]
 
-def valider_combinaison(essai: list[str]) -> bool:
-    """Retourne True si la combinaison est valide."""
-    if len(essai) != 5:
+def _normaliser_couleur(couleur: str) -> str:
+    """Normalise une couleur avec majuscule initiale."""
+    return couleur.capitalize()
+
+# Ajout de l'argument 'taille' avec la valeur par défaut du config
+def valider_combinaison(essai: list[str], taille: int = TAILLE_COMBINAISON) -> bool:
+    """Retourne True si la combinaison est valide pour la taille donnée."""
+    # Utilisation de la variable locale 'taille' au lieu de la constante
+    if len(essai) != taille:
         return False
 
-    return all(couleur in COULEURS_VALIQUES for couleur in essai)
+    couleurs_normalisees = [_normaliser_couleur(c) for c in COULEURS_VALIQUES]
+    essai_normalise = [_normaliser_couleur(c) for c in essai]
+    return all(couleur in couleurs_normalisees for couleur in essai_normalise)

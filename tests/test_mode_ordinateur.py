@@ -4,7 +4,8 @@ Tests pour le module mode_ordinateur.
 
 import io
 
-from mastermind.mode_ordinateur import NB_TOURS_MAX, jouer_contre_ordinateur
+from mastermind.config import NB_TOURS_MAX
+from mastermind.mode_ordinateur import jouer_contre_ordinateur
 
 
 def test_victoire_premiere_tentative():
@@ -46,3 +47,43 @@ def test_victoire_apres_plusieurs_tentatives():
     res = jouer_contre_ordinateur(secret=secret, input_file=input_file, output_file=output_file)
     assert res is True
     assert "Bravo" in output_file.getvalue()
+
+
+def test_jeu_taille_personnalisee_4_couleurs():
+    """Vérifie qu'on peut gagner une partie configurée avec 4 couleurs."""
+    # Secret de 4 couleurs
+    secret = ["Rouge", "Bleu", "Rouge", "Bleu"]
+    
+    # Simulation d'une victoire immédiate
+    input_file = io.StringIO("Rouge Bleu Rouge Bleu\nMonNom\n")
+    output_file = io.StringIO()
+    
+    res = jouer_contre_ordinateur(
+        secret=secret, 
+        taille=4,  
+        input_file=input_file, 
+        output_file=output_file
+    )
+    
+    assert res is True
+    assert "Bravo" in output_file.getvalue()
+
+
+def test_jeu_perdu_rapidement_custom_tours():
+    """Vérifie que la limite de tours personnalisée (ex: 2 tours) est respectée."""
+    secret = ["Rouge", "Rouge", "Rouge", "Rouge", "Rouge"]
+    
+    input_file = io.StringIO("Bleu Bleu Bleu Bleu Bleu\nBleu Bleu Bleu Bleu Bleu\n")
+    output_file = io.StringIO()
+    
+    # On configure max_tours=2
+    res = jouer_contre_ordinateur(
+        secret=secret, 
+        max_tours=2,
+        input_file=input_file, 
+        output_file=output_file
+    )
+    
+    assert res is False
+    assert "Dommage" in output_file.getvalue()
+    assert "Il te reste 2 tentative(s)" in output_file.getvalue()

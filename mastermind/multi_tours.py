@@ -1,5 +1,5 @@
 """Mode de jeu multi-tours avec alternance des roles et systeme de score."""
-
+import contextlib
 import sys
 from typing import Any
 
@@ -119,10 +119,8 @@ def _demander_configuration_partie(
     
     while True:
         print("> ", end="", file=output_file)
-        try:
+        with contextlib.suppress(AttributeError): 
             output_file.flush()
-        except AttributeError:
-            pass
             
         choix = input_file.readline().strip()
         
@@ -131,10 +129,8 @@ def _demander_configuration_partie(
                 print("Combien de tours voulez-vous jouer ?", file=output_file)
                 print("(Le nombre sera arrondi au pair superieur pour equilibrer les roles)", file=output_file)
                 print("> ", end="", file=output_file)
-                try:
+                with contextlib.suppress(AttributeError):  # <--- CORRECTION ICI
                     output_file.flush()
-                except AttributeError:
-                    pass
                 try:
                     nb_tours = int(input_file.readline().strip())
                     if nb_tours > 0:
@@ -153,10 +149,8 @@ def _demander_configuration_partie(
             while True:
                 print("Combien de victoires sont necessaires pour gagner ?", file=output_file)
                 print("> ", end="", file=output_file)
-                try:
+                with contextlib.suppress(AttributeError):  # <--- CORRECTION ICI
                     output_file.flush()
-                except AttributeError:
-                    pass
                 try:
                     nb_victoires = int(input_file.readline().strip())
                     if nb_victoires > 0:
@@ -216,10 +210,8 @@ def jouer_multi_tours(
         joueur_qui_choisit, joueur_qui_devine = joueur_qui_devine, joueur_qui_choisit
         
         print("\nAppuyez sur ENTREE pour passer au tour suivant...", file=output_file)
-        try:
+        with contextlib.suppress(AttributeError):  # <--- CORRECTION ICI
             output_file.flush()
-        except AttributeError:
-            pass
             
         if input_file is sys.stdin:
             input()

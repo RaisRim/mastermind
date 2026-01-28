@@ -4,7 +4,6 @@ import sys
 from typing import Any
 
 from mastermind.interface import demander_parametres_jeu
-
 from mastermind.mode_deux_joueurs import jouer_deux_joueurs
 from mastermind.mode_ordinateur import jouer_contre_ordinateur
 from mastermind.multi_tours import jouer_multi_tours

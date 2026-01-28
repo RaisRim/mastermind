@@ -9,7 +9,6 @@ from mastermind.mastermind_game import evaluer_combinaison
 # Argument 'taille' ajouté
 def generer_univers_complet(taille: int = TAILLE_COMBINAISON) -> list[list[str]]:
     """Genere toutes les combinaisons possibles pour une taille donnée."""
-
     return [list(c) for c in itertools.product(COULEURS_VALIQUES, repeat=taille)]
 
 
@@ -21,7 +20,6 @@ def resoudre_mastermind(
     afficher_progres: bool = False
 ) -> tuple[bool, int, list[list[str]]]:
     """Resout le Mastermind avec une strategie adaptée à la taille."""
-    
     #  On initialise l'univers selon la bonne taille
     possibles = generer_univers_complet(taille)
     

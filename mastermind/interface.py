@@ -2,7 +2,8 @@
 
 import sys
 from typing import Any
-from mastermind.config import COULEURS_VALIQUES, TAILLE_COMBINAISON, NB_TOURS_MAX
+
+from mastermind.config import COULEURS_VALIQUES, NB_TOURS_MAX, TAILLE_COMBINAISON
 
 
 def demander_parametres_jeu(input_file: Any = sys.stdin, output_file: Any = sys.stdout) -> tuple[int, int]:

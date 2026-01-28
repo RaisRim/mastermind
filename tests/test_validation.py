@@ -1,5 +1,6 @@
 from mastermind.validation import valider_combinaison
 
+
 def test_longueur_incorrecte():
     """Doit rejeter si la longueur ne correspond pas à la valeur par défaut (5)."""
     assert valider_combinaison(["Rouge", "Bleu", "Jaune", "Vert"]) is False

@@ -1,5 +1,5 @@
 """Mode de jeu a deux joueurs."""
-
+import contextlib
 import os
 import sys
 from typing import Any
@@ -55,10 +55,8 @@ def _saisie_secrete_joueur1(taille: int, output_file: Any, input_file: Any) -> l
                 end="",
                 file=output_file,
             )
-            try:
-                output_file.flush()
-            except AttributeError:
-                pass
+            with contextlib.suppress(AttributeError):
+                 output_file.flush()
                 
             confirm = input_file.readline().strip().lower()
 
@@ -87,7 +85,6 @@ def jouer_deux_joueurs(
     output_file: Any = sys.stdout
 ) -> bool:
     """Lance une partie en mode deux joueurs."""
-    
     secret = _saisie_secrete_joueur1(taille, output_file, input_file)
 
     _nettoyer_ecran()

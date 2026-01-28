@@ -1,5 +1,5 @@
 """Mode de jeu contre l'ordinateur."""
-
+import contextlib
 import sys
 from typing import Any
 
@@ -27,7 +27,6 @@ def jouer_contre_ordinateur(
     output_file: Any = sys.stdout
 ) -> bool:
     """Lance une partie contre l'ordinateur avec configuration dynamique."""
-    
     print(f"=== Mastermind : mode 1 joueur ({taille} couleurs, {max_tours} tours) ===", file=output_file)
     
     if secret is None:
@@ -58,10 +57,8 @@ def jouer_contre_ordinateur(
             
             print(f"Won in {essais_utilises} tries.", file=output_file)
             print("Enter your name for the Hall of Fame: ", end="", file=output_file)
-            try:
-                output_file.flush()
-            except AttributeError:
-                pass
+            with contextlib.suppress(AttributeError):
+                 output_file.flush()
             
             # 2. Get player name
             if input_file is sys.stdin:

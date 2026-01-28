@@ -14,3 +14,10 @@ def test_defaite():
     assert a_perdu(0) is True   # 0 tours restants = Perdu
     assert a_perdu(1) is False  # 1 tour restant = Pas encore perdu
     assert a_perdu(10) is False
+
+def test_victoire_dynamique():
+    """Vérifie la victoire avec une taille personnalisée (ex: 4 pions)."""
+    
+    assert a_gagne((4, 0), taille=4) is True
+    
+    assert a_gagne((4, 0), taille=5) is False

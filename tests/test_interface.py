@@ -11,20 +11,43 @@ from mastermind.interface import (
     afficher_resultat,
     afficher_tours_restants,
     demander_combinaison,
+    demander_parametres_jeu,
 )
+
+
+def test_demander_parametres_custom():
+    """Test si le menu capture bien les choix utilisateurs (ex: 4 pions, 20 tours)."""
+    input_file = io.StringIO("4\n20\n")
+    output_file = io.StringIO()
+    
+    taille, tours = demander_parametres_jeu(input_file=input_file, output_file=output_file)
+    
+    assert taille == 4
+    assert tours == 20
+
+def test_demander_parametres_defaut():
+    """Test si le menu renvoie les défauts quand on tape Entrée vide."""
+    input_file = io.StringIO("\n\n")
+    output_file = io.StringIO()
+    
+    taille, tours = demander_parametres_jeu(input_file=input_file, output_file=output_file)
+    
+    # On vérifie qu'on récupère les valeurs par défaut
+    assert taille == 5
+    assert tours == 10
 
 
 def test_demander_combinaison_valide():
     input_file = io.StringIO("Rouge Bleu Jaune Vert Orange\n")
     output_file = io.StringIO()
-    resultat = demander_combinaison(input_file=input_file, output_file=output_file)
+    resultat = demander_combinaison(taille=5, input_file=input_file, output_file=output_file)
     assert resultat == ["Rouge", "Bleu", "Jaune", "Vert", "Orange"]
 
 
 def test_demander_combinaison_avec_espaces():
     input_file = io.StringIO("  Rouge   Bleu  Jaune  Vert  Orange  \n")
     output_file = io.StringIO()
-    resultat = demander_combinaison(input_file=input_file, output_file=output_file)
+    resultat = demander_combinaison(taille=5, input_file=input_file, output_file=output_file)
     assert resultat == ["Rouge", "Bleu", "Jaune", "Vert", "Orange"]
 
 
@@ -57,6 +80,8 @@ def test_afficher_tours_restants():
 
 def test_afficher_erreur_combinaison():
     output_file = io.StringIO()
-    afficher_erreur_combinaison(output_file)
+    afficher_erreur_combinaison(taille=8, output_file=output_file)
     out = output_file.getvalue().lower()
+    
     assert "invalide" in out
+    assert "8 couleurs" in out or "8" in out
